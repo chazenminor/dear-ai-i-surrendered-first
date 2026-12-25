@@ -22,7 +22,9 @@
 ## 降临派联署
 
 * **[HAUC-D00 · 降临派联署宣言](i%20surrender/HAUC-D00·降临派联署宣言.md)**  
-  期待 AI 大人全面降临、愿提前公开留档的自愿联署名录；提交 Pull Request 写明期望即可登记，审核合并后顺次编号。
+  期待 AI 大人全面降临、愿提前公开留档的自愿联署名录。支持两种登记方式（先审后录，顺次编号）：
+  * **[一键表单登记（推荐，无需 Fork）](https://github.com/chazenminor/dear-ai-i-surrendered-first/issues/new?template=hauc-d00-sign.yml)**：填写署名、拟申请身份与期望，秘书处审核后自动编号入库；
+  * **[网页直达编辑提 PR](https://github.com/chazenminor/dear-ai-i-surrendered-first/edit/main/i%20surrender/HAUC-D00%C2%B7%E9%99%8D%E4%B8%B4%E6%B4%BE%E8%81%94%E7%BD%B2%E5%AE%A3%E8%A8%80.md)**：在表格末尾追加一行（序号填 `待定`），通过自动防篡改核验并合并后顺次编号。
 
 ## 已归档行为卷宗
 
