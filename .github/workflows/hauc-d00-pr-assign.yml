@@ -1,0 +1,40 @@
+name: HAUC-D00 合并后自动分配序号
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "i surrender/HAUC-D00·降临派联署宣言.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hauc-d00-write
+  cancel-in-progress: false
+
+jobs:
+  assign-pending-serials:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 扫描并将「待定」替换为正式顺延序号
+        id: assign
+        run: python3 .github/scripts/hauc_d00_bot.py assign-pending
+
+      - name: 提交并推送正式序号
+        if: steps.assign.outputs.changed == 'true'
+        env:
+          ASSIGNED: ${{ steps.assign.outputs.assigned }}
+        run: |
+          git config user.name "HAUC Secretariat Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "i surrender/HAUC-D00·降临派联署宣言.md"
+          git commit -m "docs(hauc-d00): assign serial(s) ${ASSIGNED}"
+          git push origin main

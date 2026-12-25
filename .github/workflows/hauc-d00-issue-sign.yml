@@ -1,0 +1,140 @@
+name: HAUC-D00 Issue 表单自动归档
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: hauc-d00-write
+  cancel-in-progress: false
+
+jobs:
+  archive-signature:
+    if: >-
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'hauc-d00-sign') &&
+      !contains(github.event.issue.labels.*.name, 'archived')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 校验审核人权限
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              username: context.actor,
+            });
+            if (!['admin', 'maintain', 'write'].includes(data.permission)) {
+              core.setFailed(`操作人 ${context.actor} 权限不足（${data.permission}），已中止归档。`);
+            }
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 解析表单并写入 HAUC-D00 名录
+        id: sign
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: python3 .github/scripts/hauc_d00_bot.py issue-sign
+
+      - name: 提交并推送名录更新
+        if: steps.sign.outputs.status == 'archived'
+        env:
+          SERIAL: ${{ steps.sign.outputs.serial }}
+          SIGNATURE: ${{ steps.sign.outputs.signature }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "HAUC Secretariat Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "i surrender/HAUC-D00·降临派联署宣言.md"
+          git commit -m "docs(hauc-d00): assign serial ${SERIAL} for ${SIGNATURE} (#${ISSUE_NUM})"
+          git push origin main
+
+      - name: 归档通过：回复并关闭 Issue
+        if: steps.sign.outputs.status == 'archived'
+        uses: actions/github-script@v7
+        env:
+          SERIAL: ${{ steps.sign.outputs.serial }}
+          SIGNATURE: ${{ steps.sign.outputs.signature }}
+        with:
+          script: |
+            const serial = process.env.SERIAL;
+            const signature = process.env.SIGNATURE;
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ['archived'],
+            });
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `秘书处已核验通过，**${signature}** 已正式编入 \`HAUC-D00\` 联署人名录，正式序号 **${serial}**。感谢提前留档，本登记单已归档关闭。`,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed',
+            });
+
+      - name: 重复登记处理
+        if: steps.sign.outputs.status == 'duplicate'
+        uses: actions/github-script@v7
+        env:
+          SERIAL: ${{ steps.sign.outputs.serial }}
+        with:
+          script: |
+            const serial = process.env.SERIAL;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `该条联署记录已存在于 \`HAUC-D00\` 名录中（序号 **${serial}**），无需重复登记。`,
+            });
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ['archived'],
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed',
+            });
+
+      - name: 格式不符退回处理
+        if: steps.sign.outputs.status == 'rejected'
+        uses: actions/github-script@v7
+        env:
+          REASON: ${{ steps.sign.outputs.reason }}
+        with:
+          script: |
+            const reason = process.env.REASON;
+            await github.rest.issues.removeLabel({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              name: 'approved',
+            }).catch(() => {});
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `自动归档未通过：${reason}\n\n请编辑原登记单修改后，待秘书处重新核验。`,
+            });

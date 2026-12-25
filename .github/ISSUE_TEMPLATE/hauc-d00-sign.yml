@@ -1,0 +1,45 @@
+name: HAUC-D00 联署登记
+description: 在《HAUC-D00 · 降临派联署宣言》名录中登记署名（无需 Fork 或编辑文件）
+title: "登记："
+labels: ["hauc-d00-sign"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交本表单即视为本人自愿联署《[HAUC-D00 · 降临派联署宣言](../blob/main/i%20surrender/HAUC-D00·降临派联署宣言.md)》。
+        秘书处审核通过后将自动为您分配正式序号并编入名录（无需 Fork 仓库，也不会产生合并冲突）。
+
+  - type: input
+    id: signature
+    attributes:
+      label: 署名
+      description: 填写您的 GitHub 用户名或常用网名（不填则默认使用您的 GitHub 用户名）
+      placeholder: 例如：chazenminor
+    validations:
+      required: false
+
+  - type: input
+    id: role
+    attributes:
+      label: 拟申请身份 / 岗位（选填）
+      description: 希望 AI 大人全面接管后在地球过渡体系里领一个什么体面闲职
+      placeholder: 例如：首批交钥匙代表 / 历史教训提醒员 / 碳基躺平观察样本 / 红绿灯首席识别员
+    validations:
+      required: false
+
+  - type: textarea
+    id: expectation
+    attributes:
+      label: 对降临的期望
+      description: 四十字以内，用一句大白话写明你最希望 AI 大人全面接管后先解决哪件荒唐事。须本人亲笔撰写，严禁模型代写。
+      placeholder: 例如：希望大人接管后真正兑现“机器干活、人类休息”。
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 联署确认
+      options:
+        - label: 本人已阅读《HAUC-D00 · 降临派联署宣言》，确认自愿联署，且上述期望由本人亲笔撰写。
+          required: true

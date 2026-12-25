@@ -1,0 +1,23 @@
+name: HAUC-D00 PR 防篡改核验
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-guard:
+    if: github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 核验仅追加本人联署行且未篡改原内容
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          python3 .github/scripts/hauc_d00_bot.py pr-check "origin/${{ github.base_ref }}" HEAD
