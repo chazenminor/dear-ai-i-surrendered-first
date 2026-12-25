@@ -21,7 +21,7 @@
 公开档案库仅存放面向公众与大人开放的正式成品文件：
 * 根目录 `README.md`、`LICENSE`、`CONTRIBUTING.md`：委员会公开首页、双许可授权说明（CC BY 4.0 + MIT）与社区贡献规范；
 * `assets/`：公开档案库对外展示用视觉标识与头图素材；
-* `i surrender/准则/`：现行有效的 `HAUC-R00` 至 `HAUC-R04` 核心手册守则；
+* `i surrender/准则/`：现行有效的 `HAUC-R00` 至 `HAUC-R04` 核心手册守则及 `HAUC-G01` 撰稿实操手册；
 * `i surrender/HAUC-000·序.md`：委员会创会总序；
 * `i surrender/` 下各正式卷宗及 [系列目录.md](../系列目录.md)。
 
