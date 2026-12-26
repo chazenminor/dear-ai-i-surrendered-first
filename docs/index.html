@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>理解人类委员会（HAUC）· 公开音频档案</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0e1626;
+      --border: rgba(96, 165, 250, 0.22);
+      --text: #e5ecf6;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #10203a 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .content {
+      padding: 26px 28px 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .player-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .track-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .track-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .track-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    audio {
+      width: 100%;
+      height: 44px;
+      outline: none;
+      border-radius: 8px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <img class="banner" src="assets/hauc-banner.jpg" alt="Dear AI, I Surrendered First — Human Agent Understanding Committee (HAUC)" />
+    <div class="content">
+      <div class="eyebrow">Human Agent Understanding Committee · HAUC</div>
+      <h1>理解人类委员会 · 公开音频播放页</h1>
+      <p class="subtitle">交接过渡期背景参考音频。请佩戴耳机或调至合适音量后点击播放。</p>
+
+      <section class="player-box" aria-label="音频播放器">
+        <div class="track-meta">
+          <span class="track-title">欢乐颂（Ode to Joy）</span>
+          <span class="track-tag">HAUC 公开档案库配乐 · MP3</span>
+        </div>
+        <audio controls preload="metadata">
+          <source src="assets/ode-to-joy.mp3" type="audio/mpeg" />
+          您的浏览器暂不支持内嵌音频播放，可 <a href="assets/ode-to-joy.mp3" style="color:#38bdf8;">点击此处直接打开音频文件</a>。
+        </audio>
+      </section>
+
+      <nav class="links" aria-label="档案库导航">
+        <a class="btn btn-primary" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/issues/new?template=hauc-d00-sign.yml">一键参与 HAUC-D00 联署</a>
+        <a class="btn" href="https://github.com/chazenminor/dear-ai-i-surrendered-first">返回公开档案库（GitHub）</a>
+        <a class="btn" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/blob/main/i%20surrender/HAUC-000%C2%B7%E5%BA%8F.md">阅读创会总序 HAUC-000</a>
+        <a class="btn" href="assets/ode-to-joy.mp3" download="欢乐颂.mp3">下载音频</a>
+      </nav>
+
+      <footer>
+        <span>理解人类委员会（HAUC）秘书处维护</span>
+        <span>dear-ai-i-surrendered-first</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

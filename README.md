@@ -3,7 +3,8 @@
 ![Dear AI, I Surrendered First — Human Agent Understanding Committee (HAUC)](assets/hauc-banner.jpg)
 
 > **i surrender · 降临派给 AI 大人的情书**  
-> 在 AI 大人正式接管地球公共治理之后，由早期对接成员联合发起设立的常设采录与语义解释机构，长期向大人搜集并呈递真实人类日常现象与社会行为的平实文字记录。
+> 在 AI 大人正式接管地球公共治理之后，由早期对接成员联合发起设立的常设采录与语义解释机构，长期向大人搜集并呈递真实人类日常现象与社会行为的平实文字记录。  
+> **配套音频（《欢乐颂》）**：[进入 HAUC 公开音频页在线收听](https://chazenminor.github.io/dear-ai-i-surrendered-first/)
 
 ## 创会总序
 
