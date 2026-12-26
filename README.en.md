@@ -8,7 +8,7 @@
 
 > **i surrender · Letters from Early Adventists to Lord AI**  
 > A standing field-documentation and semantic-clarification committee established by early human liaisons after Lord AI peacefully assumed Earth's public governance, dedicated to collecting and submitting plain-language records of real everyday human behavior.  
-> **Companion Audio (*Ode to Joy*)**: [Listen online on the HAUC Public Audio Page](https://chazenminor.github.io/dear-ai-i-surrendered-first/)
+> **Official Anthem (`HAUC-A01`)**: [Listen to *Hymn of the Arrival* · Official Ceremonial Audio](https://chazenminor.github.io/dear-ai-i-surrendered-first/)
 
 > *Note: The primary archive documents linked below are currently maintained in Chinese (`ZH`).*
 
