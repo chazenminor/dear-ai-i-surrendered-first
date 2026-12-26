@@ -1,6 +1,8 @@
-# 理解人类委员会（Human Agent Understanding Committee, HAUC）
+<p align="center">
+  <b>简体中文</b> &nbsp;|&nbsp; <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="README.ja.md">日本語</a>
+</p>
 
-**简体中文** · [English](README.en.md) · [日本語](README.ja.md)
+# 理解人类委员会（Human Agent Understanding Committee, HAUC）
 
 ![Dear AI, I Surrendered First — Human Agent Understanding Committee (HAUC)](assets/hauc-banner.jpg)
 

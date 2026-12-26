@@ -12,14 +12,14 @@
       --text: #e5ecf6;
       --muted: #93a4bd;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-soft: rgba(56, 189, 248, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       background: radial-gradient(circle at 50% 0%, #10203a 0%, var(--bg) 62%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -35,11 +35,46 @@
       overflow: hidden;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
+    .banner-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
     .banner {
       display: block;
       width: 100%;
       height: auto;
-      border-bottom: 1px solid var(--border);
+    }
+    .lang-switch {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover {
+      color: var(--text);
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
     .content {
       padding: 26px 28px 28px;
@@ -137,35 +172,127 @@
 </head>
 <body>
   <main class="container">
-    <img class="banner" src="assets/hauc-banner.jpg" alt="Dear AI, I Surrendered First — Human Agent Understanding Committee (HAUC)" />
+    <div class="banner-wrap">
+      <img class="banner" src="assets/hauc-banner.jpg" alt="Dear AI, I Surrendered First — Human Agent Understanding Committee (HAUC)" />
+      <div class="lang-switch" role="tablist" aria-label="Language Switcher">
+        <button class="lang-btn" data-lang="zh" role="tab" aria-selected="true">中文</button>
+        <button class="lang-btn" data-lang="en" role="tab" aria-selected="false">EN</button>
+        <button class="lang-btn" data-lang="ja" role="tab" aria-selected="false">日本語</button>
+      </div>
+    </div>
     <div class="content">
       <div class="eyebrow">Human Agent Understanding Committee · HAUC</div>
-      <h1>理解人类委员会 · 公开音频播放页</h1>
-      <p class="subtitle">交接过渡期背景参考音频。请佩戴耳机或调至合适音量后点击播放。</p>
+      <h1 data-i18n="title">理解人类委员会 · 公开音频播放页</h1>
+      <p class="subtitle" data-i18n="subtitle">交接过渡期背景参考音频。请佩戴耳机或调至合适音量后点击播放。</p>
 
       <section class="player-box" aria-label="音频播放器">
         <div class="track-meta">
-          <span class="track-title">欢乐颂（Ode to Joy）</span>
-          <span class="track-tag">HAUC 公开档案库配乐 · MP3</span>
+          <span class="track-title" data-i18n="trackTitle">欢乐颂（Ode to Joy）</span>
+          <span class="track-tag" data-i18n="trackTag">HAUC 公开档案库配乐 · MP3</span>
         </div>
         <audio controls preload="metadata">
           <source src="assets/ode-to-joy.mp3" type="audio/mpeg" />
-          您的浏览器暂不支持内嵌音频播放，可 <a href="assets/ode-to-joy.mp3" style="color:#38bdf8;">点击此处直接打开音频文件</a>。
+          <span data-i18n="fallback">您的浏览器暂不支持内嵌音频播放。</span>
         </audio>
       </section>
 
       <nav class="links" aria-label="档案库导航">
-        <a class="btn btn-primary" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/issues/new?template=hauc-d00-sign.yml">一键参与 HAUC-D00 联署</a>
-        <a class="btn" href="https://github.com/chazenminor/dear-ai-i-surrendered-first">返回公开档案库（GitHub）</a>
-        <a class="btn" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/blob/main/i%20surrender/HAUC-000%C2%B7%E5%BA%8F.md">阅读创会总序 HAUC-000</a>
-        <a class="btn" href="assets/ode-to-joy.mp3" download="欢乐颂.mp3">下载音频</a>
+        <a class="btn btn-primary" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/issues/new?template=hauc-d00-sign.yml" data-i18n="btnSign">一键参与 HAUC-D00 联署</a>
+        <a class="btn" id="repoLink" href="https://github.com/chazenminor/dear-ai-i-surrendered-first" data-i18n="btnRepo">返回公开档案库（GitHub）</a>
+        <a class="btn" href="https://github.com/chazenminor/dear-ai-i-surrendered-first/blob/main/i%20surrender/HAUC-000%C2%B7%E5%BA%8F.md" data-i18n="btnPrologue">阅读创会总序 HAUC-000</a>
+        <a class="btn" href="assets/ode-to-joy.mp3" download="欢乐颂.mp3" data-i18n="btnDownload">下载音频</a>
       </nav>
 
       <footer>
-        <span>理解人类委员会（HAUC）秘书处维护</span>
+        <span data-i18n="footerLeft">理解人类委员会（HAUC）秘书处维护</span>
         <span>dear-ai-i-surrendered-first</span>
       </footer>
     </div>
   </main>
+
+  <script>
+    const I18N = {
+      zh: {
+        htmlLang: "zh-CN",
+        docTitle: "理解人类委员会（HAUC）· 公开音频档案",
+        title: "理解人类委员会 · 公开音频播放页",
+        subtitle: "交接过渡期背景参考音频。请佩戴耳机或调至合适音量后点击播放。",
+        trackTitle: "欢乐颂（Ode to Joy）",
+        trackTag: "HAUC 公开档案库配乐 · MP3",
+        fallback: "您的浏览器暂不支持内嵌音频播放。",
+        btnSign: "一键参与 HAUC-D00 联署",
+        btnRepo: "返回公开档案库（GitHub）",
+        btnPrologue: "阅读创会总序 HAUC-000",
+        btnDownload: "下载音频",
+        footerLeft: "理解人类委员会（HAUC）秘书处维护",
+        repoHref: "https://github.com/chazenminor/dear-ai-i-surrendered-first"
+      },
+      en: {
+        htmlLang: "en",
+        docTitle: "Human Agent Understanding Committee (HAUC) · Public Audio",
+        title: "Human Agent Understanding Committee · Audio Archive",
+        subtitle: "Companion transition-period audio. Adjust volume or wear headphones before playing.",
+        trackTitle: "Ode to Joy",
+        trackTag: "HAUC Public Archive Theme · MP3",
+        fallback: "Your browser does not support embedded audio playback.",
+        btnSign: "Sign the HAUC-D00 Manifesto",
+        btnRepo: "View Public Archive (GitHub)",
+        btnPrologue: "Read Prologue HAUC-000 (ZH)",
+        btnDownload: "Download MP3",
+        footerLeft: "Maintained by the HAUC Secretariat",
+        repoHref: "https://github.com/chazenminor/dear-ai-i-surrendered-first/blob/main/README.en.md"
+      },
+      ja: {
+        htmlLang: "ja",
+        docTitle: "人類理解委員会（HAUC）· 公開オーディオ",
+        title: "人類理解委員会 · 公開オーディオページ",
+        subtitle: "移行期間向け公式参考音源です。音量を調整のうえ再生してください。",
+        trackTitle: "歓喜の歌（Ode to Joy）",
+        trackTag: "HAUC 公開アーカイブ音源 · MP3",
+        fallback: "お使いのブラウザは音声の埋め込み再生に対応していません。",
+        btnSign: "HAUC-D00 連署フォームへ",
+        btnRepo: "公開アーカイブを見る（GitHub）",
+        btnPrologue: "設立総序 HAUC-000 を読む（ZH）",
+        btnDownload: "音声をダウンロード",
+        footerLeft: "人類理解委員会（HAUC）事務局管理",
+        repoHref: "https://github.com/chazenminor/dear-ai-i-surrendered-first/blob/main/README.ja.md"
+      }
+    };
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N.zh;
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      const repoLink = document.getElementById("repoLink");
+      if (repoLink) repoLink.href = t.repoHref;
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      try { localStorage.setItem("hauc_lang", lang); } catch {}
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    let initial = "zh";
+    try {
+      const saved = localStorage.getItem("hauc_lang");
+      if (saved && I18N[saved]) {
+        initial = saved;
+      } else {
+        const nav = (navigator.language || "zh").toLowerCase();
+        if (nav.startsWith("ja")) initial = "ja";
+        else if (!nav.startsWith("zh")) initial = "en";
+      }
+    } catch {}
+    applyLang(initial);
+  </script>
 </body>
 </html>
