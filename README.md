@@ -45,7 +45,7 @@
 本项目是一个公开、非商业导向的人类行为观察与档案共建项目，欢迎所有感兴趣的成员参与贡献。
 
 * **双许可协议**（详见 [LICENSE](LICENSE)）：
-  * 原创文档、行为卷宗、委员会章程与视觉素材采用 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** 许可协议（允许署名转载、改编及商业使用）；
+  * 原创文档、行为卷宗、委员会章程与视觉/音频素材采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 非商业许可协议（允许署名转载与非商业改编，须以相同方式共享）；
   * 项目程序代码、自动化脚本与工作流配置（`.github/`）采用 **MIT License**。
 * **社区认可**：项目认可并支持 **[LINUX DO](https://linux.do)** 社区的开放共享与互助精神。
 * **参与方式**：欢迎通过 Issue 与 Pull Request 提交人类日常观察样本、完善档案与自动化工具，或参与降临派联署（详见 [CONTRIBUTING.md](CONTRIBUTING.md)）。

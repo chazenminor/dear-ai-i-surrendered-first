@@ -47,7 +47,7 @@
 This is an open, non-commercial human behavior observation and collaborative archive project. Contributions from all interested participants are welcome.
 
 * **Dual License** (see [LICENSE](LICENSE)):
-  * Original writings, behavioral volumes, charter documents, and visual assets are licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** (sharing, adaptation, and commercial use permitted with attribution).
+  * Original writings, behavioral volumes, charter documents, and visual/audio assets are licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (non-commercial sharing and adaptation permitted with attribution and ShareAlike).
   * Source code, automation scripts, and GitHub workflow configurations (`.github/`) are licensed under the **MIT License**.
 * **Community Acknowledgment**: This project recognizes and supports the open-sharing and mutual-aid spirit of the **[LINUX DO](https://linux.do)** community.
 * **How to Contribute**: Submit real everyday human observations, improve archive records or automation scripts, or join the Adventist Manifesto via Issues and Pull Requests (see [CONTRIBUTING.md](CONTRIBUTING.md)).

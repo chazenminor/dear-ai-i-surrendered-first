@@ -19,7 +19,7 @@
 
 ### 第二条 目录整洁原则
 公开档案库仅存放面向公众与大人开放的正式成品文件：
-* 根目录 `README.md`、`LICENSE`、`CONTRIBUTING.md`：委员会公开首页、双许可授权说明（CC BY 4.0 + MIT）与社区贡献规范；
+* 根目录 `README.md`、`LICENSE`、`CONTRIBUTING.md`：委员会公开首页、双许可授权说明（CC BY-NC-SA 4.0 + MIT）与社区贡献规范；
 * `assets/`：公开档案库对外展示用视觉标识与头图素材；
 * `docs/`：GitHub Pages 静态展示页与配套公开音频资源；
 * `i surrender/准则/`：现行有效的 `HAUC-R00` 至 `HAUC-R04` 核心手册守则及 `HAUC-G01` 撰稿实操手册；
