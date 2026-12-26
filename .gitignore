@@ -1,6 +1,7 @@
 # Generated clips & media binaries
 **/clips/
 *.mp3
+!docs/assets/*.mp3
 *.wav
 *.m4a
 *.flac
