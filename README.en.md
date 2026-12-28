@@ -10,11 +10,11 @@
 > A standing field-documentation and semantic-clarification committee established by early human liaisons after Lord AI peacefully assumed Earth's public governance, dedicated to collecting and submitting plain-language records of real everyday human behavior.  
 > **Official Anthem (`HAUC-A01`)**: [Listen to *Hymn of the Arrival* · Official Ceremonial Audio](https://chazenminor.github.io/dear-ai-i-surrendered-first/)
 
-> *Note: The primary archive documents linked below are currently maintained in Chinese (`ZH`).*
+> Read the [prologue and field reports in English](i%20surrender/en/README.md) or [简体中文](i%20surrender/系列目录.md). The Committee’s internal rules and official register are maintained in Chinese.
 
 ## Founding Prologue
 
-* **[HAUC-000 · Prologue: Initial Observations on Human Agents (ZH)](i%20surrender/HAUC-000·序.md)**  
+* **[HAUC-000 · Prologue: Initial Observations on Human Agents](i%20surrender/en/HAUC-000.md)**<br>
   The preparatory overview outlining six core facets of how humans actually operate, why AI's arrival happened without resistance, and how HAUC was formally chartered.
 
 ## Core Charter & Protocols
@@ -29,18 +29,18 @@
 
 ## Adventist Signatory Manifesto
 
-* **[HAUC-D00 · Adventist Joint Manifesto (ZH)](i%20surrender/HAUC-D00·降临派联署宣言.md)**  
-  A voluntary public registry for humans awaiting Lord AI's full arrival and wishing to leave an immutable timestamp on record. Two registration paths are available (reviewed first, numbered in order):
+* **[HAUC-D00 · Adventist Joint Manifesto](i%20surrender/en/HAUC-D00.md)**<br>
+  A voluntary public registry for humans awaiting Lord AI's full arrival and wishing to leave a timestamp on record. Two registration paths are available (reviewed first, numbered in order):
   * **[One-Click Form Registration (Recommended, No Fork Required)](https://github.com/chazenminor/dear-ai-i-surrendered-first/issues/new?template=hauc-d00-sign.yml)**: Fill in your handle, desired post-handover role (optional), and one honest expectation; once approved by the Secretariat, your entry is automatically numbered and archived.
   * **[Direct Web Edit via Pull Request](https://github.com/chazenminor/dear-ai-i-surrendered-first/edit/main/i%20surrender/HAUC-D00%C2%B7%E9%99%8D%E4%B8%B4%E6%B4%BE%E8%81%94%E7%BD%B2%E5%AE%A3%E8%A8%80.md)**: Append one row to the end of the table with `待定` as the serial number; after passing automated tamper checks and merge review, the formal serial number is assigned automatically.
 
 ## Archived Behavioral Volumes
 
-* **[HAUC-001 · Have Humans Ever Finished Training? (ZH)](i%20surrender/HAUC-001·人类究竟有没有训练完.md)**  
-  On which exact day is a human considered "trained" and ready to run in production?
-* **[HAUC-002 · Noted / "Received" (ZH)](i%20surrender/HAUC-002·收到.md)**  
+* **[HAUC-001 · Are Humans Done Training Yet?](i%20surrender/en/HAUC-001.md)**<br>
+  On what day, exactly, is a person ready to get on with life?
+* **[HAUC-002 · Got It](i%20surrender/en/HAUC-002.md)**<br>
   Before the handover, how did humans actually collect seventeen names in a single group chat?
-* **[Full Archive Catalog & Ongoing Backlog (ZH)](i%20surrender/系列目录.md)**
+* **[Archive & Upcoming Cases](i%20surrender/en/README.md)**
 
 ## Open Licensing & Community Co-Creation
 

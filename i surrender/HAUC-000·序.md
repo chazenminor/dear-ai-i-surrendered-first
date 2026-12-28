@@ -1,3 +1,5 @@
+**简体中文** · [English](en/HAUC-000.md)
+
 # HAUC-000 · 序：关于 Human Agent 的初始观察
 
 > **档案编号**：`HAUC-000`（创会总序与立项总纲）  

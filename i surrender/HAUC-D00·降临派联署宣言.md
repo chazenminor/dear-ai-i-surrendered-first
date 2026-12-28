@@ -1,3 +1,5 @@
+**简体中文** · [English](en/HAUC-D00.md)
+
 # HAUC-D00 · 降临派联署宣言
 
 > **文件编号**：`HAUC-D00`（`D` 代表 Declaration / 联署宣言与名录）  
